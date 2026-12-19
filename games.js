@@ -1,10 +1,11 @@
 const $=s=>document.querySelector(s), main=$('main'),nav=$('nav'),menu=$('dialog')
-const names='两条线 左右耳 数一秒 谁变了 同时落地 预判你的选择 你记得吗 选哪个 等一等 猜规律 路人的词 旧抽屉 调频 显影 往后翻'.split(' ')
+const names='两条线 左右耳 数一秒 谁变了 同时落地 预判你的选择 你记得吗 选哪个 等一等 猜规律 路人的词 旧抽屉 调频 显影 往后翻 夹玻璃珠 剥瓜子仁 套圈圈 叠纸杯塔 滴墨成花 溪钓小鱼 摆多米诺 穿珠串 切糖片 搭积木塔'.split(' ')
 const hints=[
 '哪条线更长？点击选择，箭头不计入长度','戴上耳机，听听声音来自哪一边','按住按钮，心里数到一秒时松开','记住圆点，找出重现后有变化的那一个','观察下落轨迹，预测哪颗球先落地',
 '选左或右，骗过正在学习你习惯的 AI','记住图案，两秒后找出原图','只能开一个宝箱，越接近最高奖励越好','随时领取，等满十秒可拿 10 分','试几个数字，再猜猜这组三个数的规律',
-'路人走到灯下时点他，交换一个词','拉开抽屉，决定哪些回忆值得留下','拖动旋钮寻找电台，调准后收录声音','轻点或涂抹底片，随时保存眼前的画面','点击书页向后翻，停留的时间会改变故事']
-const groups=['感知错觉','元认知博弈','模糊叙事'],num=n=>String(n).padStart(2,'0'),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)]
+'路人走到灯下时点他，交换一个词','拉开抽屉，决定哪些回忆值得留下','拖动旋钮寻找电台，调准后收录声音','轻点或涂抹底片，随时保存眼前的画面','点击书页向后翻，停留的时间会改变故事',
+'按住珠子，用筷子拖到瓶口上方松开','按住蓄力，在绿区松手嗑开，再点取仁','按住移动准星，松手投圈，越远分越高','杯口对齐时点击放下，尽量叠在正中','点击水面圆心，在光环收拢时滴墨','浮漂沉入水下时点击提竿，鲤鱼要提两次','沿虚线逐个点击摆牌，摆满后点击推倒','珠孔与线头重合时点击，连续穿珠','刀口进入绿色刻度时点击，连续切薄片','点击松开吊钩，让积木稳稳落在塔顶']
+const groups=['感知错觉','元认知博弈','模糊叙事','指尖解压'],num=n=>String(n).padStart(2,'0'),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)]
 let current=-1,ctx,master,sound=true,states=[],sources=[]
 function unlock(){
  if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination)}
@@ -30,17 +31,18 @@ function go(i){
  if(main.children[i])main.children[i].scrollIntoView({behavior:'smooth'})
 }
 names.forEach((n,i)=>{
- let section=document.createElement('section'),group=groups[Math.floor(i/5)]
- section.innerHTML=`<div class="panel"><div class="category">${group}　${num(i+1)} / 15</div><h1>${n}</h1><p>${hints[i]}</p><div class="stage"></div><div class="stats"></div><div class="feedback" role="status"></div></div><button class="next">${i===14?'回到第一页'+icon.ChevronUp:'向下滑动 · 下一款'+icon.ChevronsDown}</button>`
- section.lastChild.onclick=()=>go((i+1)%15);main.append(section)
+ let section=document.createElement('section'),group=groups[Math.min(3,Math.floor(i/5))]
+ section.id='game-'+(i+1)
+ section.innerHTML=`<div class="panel"><div class="category">${group}　${num(i+1)} / ${names.length}</div><h1>${n}</h1><p>${hints[i]}</p><div class="stage"></div><div class="stats"></div><div class="feedback" role="status"></div></div><button class="next">${i===names.length-1?'回到第一页'+icon.ChevronUp:'向下滑动 · 下一款'+icon.ChevronsDown}</button>`
+ section.lastChild.onclick=()=>go((i+1)%names.length);main.append(section)
  let dot=document.createElement('button');dot.innerHTML='<i></i>';dot.title=n;dot.onclick=()=>go(i);nav.append(dot)
- if(i%5===0)$('article').insertAdjacentHTML('beforeend','<small>'+group+'</small>')
+ if(i%5===0&&i<=15)$('article').insertAdjacentHTML('beforeend','<small>'+group+'</small>')
  let item=document.createElement('button');item.innerHTML='<small>'+num(i+1)+'</small>'+n;item.onclick=dot.onclick;$('article').append(item)
 })
 function activate(i){
  if(i===current)return
- silence();current=i
- ;[...nav.children,...document.querySelectorAll('article button')].forEach((b,j)=>b.classList.toggle('active',j%15===i))
+ states[current]?.leave?.();silence();current=i
+ ;[...nav.children,...document.querySelectorAll('article button')].forEach((b,j)=>b.classList.toggle('active',j%names.length===i))
  if(!states[i])init(i)
 }
 function nearest(){let y=main.scrollTop+main.clientHeight/2;return [...main.children].findIndex(s=>s.offsetTop+s.offsetHeight>y)}
@@ -245,6 +247,9 @@ function init(i){
  }flip();bar.innerHTML=''
  }
  function start(){answer=rnd(2);stats();[lines,ears,second,dots,fall,predict,memory,treasure,wait,rules,street,drawer,radio,photo,book][i]()}
+ if(i>=15)return arcade({i,s,box,bar,msg,button,show})
  start()
 }
-activate(0);requestAnimationFrame(loop)
+const landing=Array.from(main.children).findIndex(el=>'#'+el.id===location.hash)
+if(landing>0)main.children[landing].scrollIntoView()
+activate(Math.max(0,landing));requestAnimationFrame(loop)

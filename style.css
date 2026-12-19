@@ -94,3 +94,17 @@ input[type=range]{width:80%;accent-color:var(--m)}
 .track:after{background-position-y:var(--right);border-left:2px solid #081528}
 .track i{z-index:1;margin-left:-14px}
 .track i+i{left:76%}
+nav button{height:min(2.9vh,20px)}
+dialog{max-height:85dvh;overscroll-behavior:contain}
+dialog>.row{position:sticky;top:-24px;background:#101f36;z-index:1;padding:8px 0}
+.board{width:100%;height:auto;display:block;background:#0b1c31;border:1px solid #385370;border-radius:18px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.arcade .stage{min-height:0;gap:12px}
+.arcade .stats{margin-top:13px;font-size:14px;gap:10px;flex-wrap:wrap}
+.arcade .stats b{font-size:17px;margin-left:4px}
+.arcade .stats span+span{padding-left:10px}
+.arcade .feedback{position:static;min-height:24px;font-size:15px}
+.arcade p{margin-bottom:16px}
+.arcade .primary{width:min(100%,320px);font-size:17px;min-height:46px;touch-action:none}
+@media(max-height:800px) and (min-width:721px){.arcade .panel{max-width:min(620px,70vh)}.arcade h1{font-size:36px;margin:8px 0}}
+@media(max-width:720px){dialog>.row{top:-15px}.arcade .stats{font-size:13px;gap:7px}.arcade .stats span+span{padding-left:7px}.arcade h1{font-size:36px}}
+.arcade .primary:disabled{background:transparent;box-shadow:none;border:1px dashed #52877c;color:var(--m);font-weight:500;pointer-events:none}
