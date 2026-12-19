@@ -39,7 +39,12 @@ const ranking = (() => {
     try {
       return await request({ ...body, token })
     } catch (err) {
-      if ((err.message === '429' || err.name === 'TypeError' || err.name === 'TimeoutError') && retry) {
+      if (
+        (err.message === '429' ||
+          err.name === 'TypeError' ||
+          err.name === 'TimeoutError') &&
+        retry
+      ) {
         await new Promise((resolve) => setTimeout(resolve, 800))
         return rpc(body, false)
       }
@@ -50,7 +55,65 @@ const ranking = (() => {
       throw err
     }
   }
+  const seenKey = key + '-nickname'
+  let prompted = false
+  try {
+    prompted = !!localStorage.getItem(seenKey)
+  } catch {}
+  function editName(first) {
+    $('#nickname').hidden = false
+    $('#editName').hidden = true
+    $('#skipName').textContent = first ? '跳过' : '取消'
+    $('#nameError').textContent = ''
+    const field = $('#newName')
+    field.value = first ? '' : $('#alias').textContent
+    if (!first) {
+      field.focus()
+      field.select()
+    }
+  }
+  function closeEditor() {
+    prompted = true
+    try {
+      localStorage.setItem(seenKey, '1')
+    } catch {}
+    $('#nickname').hidden = true
+    $('#editName').hidden = false
+  }
+  async function saveName(event) {
+    event.preventDefault()
+    const alias = $('#newName').value.normalize('NFC').trim()
+    const error = $('#nameError')
+    if (
+      !/^[\p{L}\p{N} ·_-]{1,12}$/u.test(alias) ||
+      !/[\p{L}\p{N}]/u.test(alias)
+    ) {
+      error.textContent = '请输入 1–12 个允许的字符，至少含一个文字或数字。'
+      return
+    }
+    const fields = [...event.currentTarget.elements]
+    fields.forEach((f) => (f.disabled = true))
+    $('#saveName').textContent = '保存中…'
+    error.textContent = ''
+    try {
+      const saved = await rpc({ action: 'rename', alias })
+      $('#alias').textContent = saved.alias
+      closeEditor()
+      if (dialog.open) load()
+    } catch {
+      error.textContent = '昵称未保存，请检查网络后重试。'
+    } finally {
+      fields.forEach((f) => (f.disabled = false))
+      $('#saveName').textContent = '保存昵称'
+    }
+  }
   function setup() {
+    $('#editName').onclick = () => editName(false)
+    $('#skipName').onclick = closeEditor
+    $('#nickname').onsubmit = saveName
+    dialog.onclose = () => {
+      if (!$('#nickname').hidden && !$('#saveName').disabled) closeEditor()
+    }
     $('#ranks').innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 6m11-6h4q0 7-5 6M12 15v6m-5 0h10"/></svg><span>排行榜</span>'
     $('#ranks').onclick = () => view(current)
@@ -83,9 +146,12 @@ const ranking = (() => {
   }
   function render(data) {
     const { alias, rank, total, best, percent, rows } = data
+    $('#identity').hidden = false
+    $('#alias').textContent = alias
+    if (!prompted && $('#nickname').hidden) editName(true)
     $('#personal').replaceChildren(
-      alias + '　·　共 ' + total + ' 人',
-      document.createElement('br'),
+      '共 ' + total + ' 人　·　',
+
       rank
         ? '第 ' +
             rank +

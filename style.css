@@ -126,3 +126,19 @@ dialog>.row{position:sticky;top:-24px;background:#101f36;z-index:1;padding:8px 0
 @media(max-width:720px){#ranks{padding:0;width:38px}#ranks span{display:none}.stats{gap:7px;font-size:13px}.stats b{font-size:16px}}
 @media(max-width:375px){header strong{font-size:15px;gap:5px;letter-spacing:0}header{gap:4px}#menu{padding:0 6px;gap:4px}}
 .myrank{display:inline-flex;pointer-events:auto;border:none;background:transparent;padding:0 6px;min-height:25px;color:var(--m)}
+#identity{margin-top:12px;padding:12px;background:#0a192d;border:1px solid #304862;border-radius:12px}
+#identity [hidden]{display:none}
+#profile{display:flex;align-items:center;gap:10px;font-size:14px;color:#a9bfd9}
+#profile span{flex:none}
+#alias{flex:1;color:var(--t);overflow-wrap:anywhere}
+#editName{min-height:36px;padding:0 12px;color:var(--m);flex:none}
+#nickname{flex-direction:column;margin-top:12px;gap:8px}
+#nickname label{font-size:14px;font-weight:bold}
+#newName{width:100%;padding:11px;border:1px solid #557294;border-radius:8px;background:#132b47;color:white;font-size:16px}
+#newName:focus{outline:2px solid var(--m)}
+#nameHint,#nameError{font-size:13px;line-height:1.5;color:#b9cee4}
+#nameError{color:#ffad98}
+#nameError:empty{display:none}
+#nickname button{flex:1;padding:0 6px}
+#saveName{background:var(--m);color:var(--dark,#09192d)}
+#leaders li span{overflow-wrap:anywhere}

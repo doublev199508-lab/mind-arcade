@@ -52,3 +52,26 @@ assert.equal((await submit(a, 10)).best, 50)
 console.log(
   'PASS: 20 games, three periods, ties, highest score, invalid credentials and scores, calendar boundaries',
 )
+const rename = (token, alias, status) =>
+  post({ token, action: 'rename', alias }, status)
+for (const bad of ['  ', '---', '<img>', '0123456789012', [], null])
+  await rename(a, bad, 400)
+await rename('z'.repeat(72), '游客', 401)
+const before = await post({ token: b, action: 'read', game: 17 })
+assert.equal((await rename(a, '  云朵_17  ')).alias, '云朵_17')
+for (const scope of [0, 1, 2]) {
+  const result = await post({ token: a, game: 17, action: 'read', scope })
+  assert.equal(result.rank, first.rank)
+  assert.equal(result.best, 50)
+  assert.equal(result.alias, '云朵_17')
+  const other = await post({ token: b, game: 17, action: 'read', scope })
+  assert.equal(other.alias, before.alias)
+  assert(
+    other.rows.some(
+      (row) => !row.mine && row.alias === '云朵_17' && row.score === 50,
+    ),
+  )
+}
+console.log(
+  'PASS: authenticated rename preserves ranks and scores across all periods',
+)

@@ -55,18 +55,33 @@ export default {
         .prepare('INSERT INTO players(credential,alias,created) VALUES (?,?,?)')
         .bind(hash, alias, now)
         .run()
-      if (ctx && Math.random()<0.02) ctx.waitUntil(this.cleanup(db, now))
+      if (ctx && Math.random() < 0.02) ctx.waitUntil(this.cleanup(db, now))
       return send({ token })
     }
     const { token, game, action, score, scope = 2 } = body
     if (typeof token !== 'string' || token.length !== 72) return send({}, 401)
-    if (!Number.isInteger(game) || !caps[game] || ![0, 1, 2].includes(scope))
-      return send({}, 400)
     const user = await db
       .prepare('SELECT id,alias FROM players WHERE credential=?')
       .bind(await digest(token))
       .first()
     if (!user) return send({}, 401)
+    if (action === 'rename') {
+      const alias =
+        typeof body.alias === 'string' ? body.alias.normalize('NFC').trim() : ''
+      if (
+        !/^[\p{L}\p{N} ·_-]{1,12}$/u.test(alias) ||
+        !/[\p{L}\p{N}]/u.test(alias)
+      )
+        return send({}, 400)
+      if (alias !== user.alias)
+        await db
+          .prepare('UPDATE players SET alias=? WHERE id=?')
+          .bind(alias, user.id)
+          .run()
+      return send({ alias })
+    }
+    if (!Number.isInteger(game) || !caps[game] || ![0, 1, 2].includes(scope))
+      return send({}, 400)
     const keys = periods(now)
     if (action === 'submit') {
       if (!Number.isInteger(score) || score < 0 || score > caps[game])
@@ -118,12 +133,14 @@ export default {
   },
   async cleanup(db, now) {
     const [day, week] = periods(now)
-    await db.prepare("DELETE FROM results WHERE period NOT IN ('all',?,?)")
+    await db
+      .prepare("DELETE FROM results WHERE period NOT IN ('all',?,?)")
       .bind(day, week)
       .run()
-    await db.prepare(
-      'DELETE FROM players WHERE created<? AND NOT EXISTS (SELECT 1 FROM results WHERE player=players.id)',
-    )
+    await db
+      .prepare(
+        'DELETE FROM players WHERE created<? AND NOT EXISTS (SELECT 1 FROM results WHERE player=players.id)',
+      )
       .bind(now - 30 * 86400000)
       .run()
   },
