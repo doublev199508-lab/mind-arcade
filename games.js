@@ -65,6 +65,7 @@ function loop(t){
 document.onvisibilitychange=()=>{if(document.hidden)silence()}
 function init(i){
  let root=main.children[i],box=root.querySelector('.stage'),bar=root.querySelector('.stats'),msg=root.querySelector('.feedback'),s=states[i]={time:0}
+ duel.restart(i)
  msg.replaceChildren()
  let round=0,score=0,streak=0,answer,history=[],locked=false
  const find=q=>box.querySelector(q),all=q=>[...box.querySelectorAll(q)],after=(d,fn)=>{s.due=s.time+d;s.task=fn}
@@ -259,4 +260,4 @@ function init(i){
 }
 const landing=Array.from(main.children).findIndex(el=>'#'+el.id===location.hash)
 if(landing>0)main.children[landing].scrollIntoView()
-ranking.setup();activate(Math.max(0,landing));requestAnimationFrame(loop)
+ranking.setup();activate(Math.max(0,landing));duel.setup();requestAnimationFrame(loop)

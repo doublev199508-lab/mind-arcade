@@ -180,3 +180,24 @@ dialog>.row{position:sticky;top:-24px;background:#101f36;z-index:1;padding:8px 0
 #shareDialog{max-height:96dvh;padding:14px 18px}
 #shareDialog>.row{position:static;padding:0}
 #poster{width:min(100%,max(165px,calc(72dvh - 142px)))}
+.inDuel .category{display:none}
+.pkBanner{margin:auto;border:1px solid #446358;background:#112d35;color:var(--m);border-radius:16px;font-size:14px;min-height:32px}
+#duel{text-align:center;width:min(460px,94vw)}
+#duel>.row{position:static}
+#pkClose{padding:0;width:40px;min-height:40px}
+#pkTitle{font-size:32px;letter-spacing:2px;margin:12px 0 24px}
+#pkFaces{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center}
+#pkFaces em{color:#ffdb87;font:bold italic 21px Menlo,monospace}
+.competitor{display:flex;flex-direction:column;align-items:center;gap:12px;background:#0b192c;padding:16px 6px;border:1px solid #354e68;border-radius:14px}
+.competitor .face{width:min(19vw,82px);outline:2px solid #405a71}
+.competitor.winner{background:#113539;border-color:var(--m)}
+.winner .face{outline-color:var(--m)}
+.competitor b{overflow-wrap:anywhere;min-height:42px;font-size:15px;line-height:21px;max-width:100%;display:grid;align-items:center}
+.competitor output{font-size:clamp(17px,5vw,22px);color:var(--t);letter-spacing:0}
+.competitor:last-child small{color:var(--o)}
+#pkNote{font-size:15px;line-height:1.6;color:#c8daee;margin:20px 0}
+#pkActions{gap:10px}
+#pkActions button{flex:1;padding:0 7px}
+#pkActions .pkPrimary{background:var(--m);color:#08172b}
+#pkActions .pkLeave{flex-basis:100%;background:none;border:none;color:#abc5df;min-height:32px;font-size:14px}
+#pkSend:disabled{opacity:.6}

@@ -9,16 +9,27 @@ const challenge = (() => {
     white = '#fff9ea',
     muted = '#abc5df'
   let generation = 0
-  function drawQR(c, id) {
-    const [side, encoded] = challengeQR[id]
-    const bits = atob(encoded)
+  function drawQR(c, code) {
+    if (!/^[A-Za-z0-9_-]{22}$/.test(code)) throw Error('Missing challenge')
+    const url = 'https://doublev199508-lab.github.io/mind-arcade/?pk=' + code
+    const { size, data } = challengeQR.create(url, {
+      errorCorrectionLevel: 'Q',
+    }).modules
+    const step = Math.floor(339 / (size + 8)),
+      left = 680 - 2 * Math.round((size * step) / 4),
+      top = 1000 - 2 * Math.round((size * step) / 4)
     c.fillStyle = '#fff'
-    c.fillRect(522, 842, 315, 315)
+    c.fillRect(511, 831, 338, 338)
     c.fillStyle = '#071126'
-    for (let j = 0; j < side * side; j++) {
-      if (bits.charCodeAt(j >> 3) & (1 << j % 8))
-        c.fillRect(550 + (j % side) * 7, 870 + Math.floor(j / side) * 7, 7, 7)
-    }
+    data.forEach((v, j) => {
+      if (v)
+        c.fillRect(
+          left + (j % size) * step,
+          top + Math.floor(j / size) * step,
+          step,
+          step,
+        )
+    })
   }
   async function draw(game, score, data) {
     const canvas = document.createElement('canvas')
@@ -126,9 +137,9 @@ const challenge = (() => {
     text('第 ' + data.rank + ' 名', 630, 772, 43, gold, 'center', 320)
     text('轮到你了！', 70, 933, 58, gold, 'left')
     text('长按识别二维码', 72, 1017, 38, white, 'left')
-    text('挑战我的成绩', 72, 1076, 38, white, 'left')
+    text('和我 PK 这一局', 72, 1076, 38, white, 'left')
     text('总榜按个人最佳成绩排名', 72, 1153, 27, muted, 'left', 405)
-    drawQR(c, game + 1)
+    drawQR(c, data.code)
     return canvas
   }
   async function open(game, score, submitted, refresh) {
@@ -144,7 +155,9 @@ const challenge = (() => {
         new Promise((resolve) => setTimeout(() => resolve(null), 3000)),
       ])
       if (id !== generation) return
-      const data = recent?.rank ? recent : submitted
+      const data = recent?.rank
+        ? { ...recent, code: submitted.code }
+        : submitted
       const canvas = await draw(game, score, data)
       const blob = await new Promise((resolve) =>
         canvas.toBlob(resolve, 'image/png'),
@@ -163,7 +176,7 @@ const challenge = (() => {
         data.rank +
         ' 名'
       poster.hidden = false
-      hint.textContent = '长按图片保存，或下载后发给微信好友。'
+      hint.textContent = '发给微信好友，长按识别二维码即可挑战本局成绩。'
       $('#downloadPoster').onclick = () => {
         const a = document.createElement('a')
         a.href = poster.src

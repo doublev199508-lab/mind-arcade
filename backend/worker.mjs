@@ -19,11 +19,18 @@ export function periods(now) {
 }
 // Existing databases are upgraded on the first authenticated request.
 const ready = new WeakSet()
-async function ensureAvatars(db) {
+async function ensureTables(db) {
   if (ready.has(db)) return
   await db
     .prepare(
       'CREATE TABLE IF NOT EXISTS avatars (player INTEGER PRIMARY KEY REFERENCES players(id) ON DELETE CASCADE, image TEXT NOT NULL)',
+    )
+    .run()
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS challenges (
+    code TEXT PRIMARY KEY, player INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+    game INTEGER NOT NULL, score INTEGER NOT NULL, UNIQUE(player,game,score))`,
     )
     .run()
   ready.add(db)
@@ -104,7 +111,7 @@ export default {
     }
     const { token, game, action, score, scope = 2 } = body
     if (typeof token !== 'string' || token.length !== 72) return send({}, 401)
-    await ensureAvatars(db)
+    await ensureTables(db)
     const user = await db
       .prepare(
         'SELECT id,alias,a.image AS avatar FROM players LEFT JOIN avatars a ON a.player=players.id WHERE credential=?',
@@ -112,6 +119,23 @@ export default {
       .bind(await digest(token))
       .first()
     if (!user) return send({}, 401)
+    if (action === 'duel') {
+      if (
+        typeof body.code !== 'string' ||
+        !/^[A-Za-z0-9_-]{22}$/.test(body.code)
+      )
+        return send({}, 400)
+      const rival = await db
+        .prepare(
+          `SELECT c.game,c.score,p.alias,a.image AS avatar
+        FROM challenges c JOIN players p ON p.id=c.player LEFT JOIN avatars a ON a.player=p.id
+        WHERE c.code=?`,
+        )
+        .bind(body.code)
+        .first()
+      if (!rival) return send({}, 404)
+      return send({ rival, me: { alias: user.alias, avatar: user.avatar } })
+    }
     if (action === 'avatar') {
       const { avatar } = body
       if (avatar === null) {
@@ -148,6 +172,7 @@ export default {
     if (!Number.isInteger(game) || !caps[game] || ![0, 1, 2].includes(scope))
       return send({}, 400)
     const keys = periods(now)
+    let code
     if (action === 'submit') {
       if (!Number.isInteger(score) || score < 0 || score > caps[game])
         return send({}, 400)
@@ -158,8 +183,15 @@ export default {
         .bind(now, user.id, now - 700)
         .run()
       if (!ok.meta.changes) return send({}, 429)
-      await db.batch(
-        keys.map((key) =>
+      // Preserve the submitted round independently of the player's personal best.
+      const candidate = btoa(
+        String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))),
+      )
+        .replaceAll('+', '-')
+        .replaceAll('/', '_')
+        .slice(0, 22)
+      const saved = await db.batch([
+        ...keys.map((key) =>
           db
             .prepare(
               `INSERT INTO results(game,period,player,score,achieved)
@@ -168,7 +200,18 @@ export default {
             )
             .bind(game, key, user.id, score, now),
         ),
-      )
+        db
+          .prepare(
+            'INSERT INTO challenges(code,player,game,score) VALUES(?,?,?,?) ON CONFLICT(player,game,score) DO NOTHING',
+          )
+          .bind(candidate, user.id, game, score),
+        db
+          .prepare(
+            'SELECT code FROM challenges WHERE player=? AND game=? AND score=?',
+          )
+          .bind(user.id, game, score),
+      ])
+      code = saved.at(-1).results[0].code
     } else if (action !== 'read') return send({}, 400)
     const key = keys[scope]
     const [top, mine] = await db.batch([
@@ -188,6 +231,7 @@ export default {
     ])
     const { total, ahead, behind, best } = mine.results[0]
     return send({
+      code,
       alias: user.alias,
       avatar: user.avatar,
       total,

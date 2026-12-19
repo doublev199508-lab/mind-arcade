@@ -32,6 +32,10 @@ for (const game of games) {
   const data = await send(5)
   assert.equal(data.best, 5)
   assert(data.rank > 0)
+  const pair = await post({ action: 'duel', code: data.code, token: b })
+  assert.equal(pair.rival.game, game)
+  assert.equal(pair.rival.score, 5)
+  assert.equal(pair.rival.alias, data.alias)
   for (const scope of [0, 1, 2]) {
     const result = await post({ token, game, scope, action: 'read' })
     assert.equal(result.best, 5)
@@ -103,3 +107,18 @@ for (const scope of [0, 1, 2]) {
 await changeAvatar(null)
 assert.equal((await post({ token: a, action: 'read', game: 17 })).avatar, null)
 console.log('PASS: avatar ownership, shared display, reset, scores and ranks')
+await new Promise((resolve) => setTimeout(resolve, 800))
+const lower = await submit(a, 8)
+const link = { token: b, action: 'duel', code: lower.code }
+const duel = await post({ ...link, score: 9999, game: 0 })
+assert.equal(duel.rival.score, 8)
+assert.equal(duel.rival.game, 17)
+assert.equal(duel.rival.alias, '云朵_17')
+assert.equal(duel.me.alias, before.alias)
+assert.equal(lower.best, 50)
+assert.equal((await post({ ...link, code: first.code })).rival.score, 50)
+await post({ ...link, code: '!' }, 400)
+await post({ ...link, code: 'a'.repeat(22) }, 404)
+console.log(
+  'PASS: challenge retains exact score, ignores URL overrides and rejects unknown codes',
+)

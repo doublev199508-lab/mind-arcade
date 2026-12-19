@@ -229,6 +229,7 @@ const ranking = (() => {
       actions.append(share)
     }
     share.disabled = true
+    duel.finish(game, score, state, share)
     msg.textContent = '本局 ' + score + ' · 正在提交…'
     const task = rpc({ action: 'submit', game, score })
     pending.set(game, task)
@@ -236,6 +237,7 @@ const ranking = (() => {
       .then((data) => {
         if (states[game] !== state) return
         share.disabled = false
+        duel.synced(state, data)
         share.onclick = () =>
           challenge.open(game, score, data, () =>
             rpc({ action: 'read', game, scope: 2 }),
@@ -250,6 +252,7 @@ const ranking = (() => {
       })
       .catch(() => {
         if (states[game] !== state) return
+        duel.failed(state)
         msg.innerHTML = '<button class="myrank">未提交成功 · 点击重试</button>'
         msg.firstChild.onclick = () => submit(game, score, state)
       })
@@ -259,10 +262,11 @@ const ranking = (() => {
   }
   return {
     setup,
+    opponent: (code) => rpc({ action: 'duel', code }),
     view,
     submit,
     get open() {
-      return dialog.open || challenge.active
+      return dialog.open || challenge.active || duel.active
     },
   }
 })()
