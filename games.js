@@ -48,14 +48,14 @@ function activate(i){
 function nearest(){let y=main.scrollTop+main.clientHeight/2;return [...main.children].findIndex(s=>s.offsetTop+s.offsetHeight>y)}
 main.onscroll=()=>activate(Math.max(0,nearest()))
 onkeydown=e=>{
- if(menu.open||e.target.matches('input'))return
+ if(menu.open||ranking.open||e.target.matches('input'))return
  if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();go(current+(/Down/.test(e.key)?1:-1))}
  if(current===0&&/^[ab]$/i.test(e.key))document.querySelectorAll('.choice')[+(e.key.toLowerCase()==='b')].click()
 }
 let last=performance.now()
 function loop(t){
  let s=states[current]
- if(s&&!menu.open&&!document.hidden){
+ if(s&&!menu.open&&!ranking.open&&!document.hidden){
  s.time+=Math.min(t-last,100)
  if(s.due&&s.time>=s.due){s.due=0;s.task()}
  s.tick?.()
@@ -65,6 +65,7 @@ function loop(t){
 document.onvisibilitychange=()=>{if(document.hidden)silence()}
 function init(i){
  let root=main.children[i],box=root.querySelector('.stage'),bar=root.querySelector('.stats'),msg=root.querySelector('.feedback'),s=states[i]={time:0}
+ msg.replaceChildren()
  let round=0,score=0,streak=0,answer,history=[],locked=false
  const find=q=>box.querySelector(q),all=q=>[...box.querySelectorAll(q)],after=(d,fn)=>{s.due=s.time+d;s.task=fn}
  function show(html){box.innerHTML=html;s.tick=null;msg.textContent='';locked=false}
@@ -73,7 +74,7 @@ function init(i){
  }
  function row(){let a=document.createElement('div');a.className='row';box.append(a);return a}
  function stats(label){
- bar.innerHTML=label|| (i<10?`<span>得分<b>${score}</b></span><span>连击<b>${streak}</b></span><span>第 <b>${round+1}</b> 题</span>`:'')
+ bar.innerHTML=label|| (i<10?`<span>得分<b>${score}</b></span><span>连击<b>${streak}</b></span><span>第 <b>${Math.min(10,round+1)}/10</b> 题</span>`:'')
  button(icon.RotateCcw,()=>{silence();init(i)},'',bar).title='重新开始'
  }
  function result(ok,info='',points=+ok,delay=950,next=start){
@@ -81,7 +82,13 @@ function init(i){
  locked=true;s.tick=null;round++;score+=points;streak=ok?streak+1:0
  msg.textContent=info||(ok?'答对了！ +1':'再试一次');msg.style.color=ok?'var(--m)':'var(--o)'
  tone(ok?660:212);if(ok)tone(880,.18,0,.09)
- stats();after(delay,next)
+ stats();after(delay,round<10?next:()=>{
+ show('<small>挑战完成 · 10 题</small><h2>本局 '+score+' 分</h2>')
+ let r=row()
+ button('再来一局',()=>init(i),'primary',r)
+ button('查看排名',()=>ranking.view(i),'',r)
+ ranking.submit(i,score,s)
+ })
  }
  function pair(fn,a='左边',b='右边'){
  let r=row();[icon.ArrowLeft+a,b+icon.ArrowRight].forEach((x,j)=>button(x,()=>fn(j),'side',r))
@@ -252,4 +259,4 @@ function init(i){
 }
 const landing=Array.from(main.children).findIndex(el=>'#'+el.id===location.hash)
 if(landing>0)main.children[landing].scrollIntoView()
-activate(Math.max(0,landing));requestAnimationFrame(loop)
+ranking.setup();activate(Math.max(0,landing));requestAnimationFrame(loop)

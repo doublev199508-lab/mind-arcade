@@ -108,3 +108,21 @@ dialog>.row{position:sticky;top:-24px;background:#101f36;z-index:1;padding:8px 0
 @media(max-height:800px) and (min-width:721px){.arcade .panel{max-width:min(620px,70vh)}.arcade h1{font-size:36px;margin:8px 0}}
 @media(max-width:720px){dialog>.row{top:-15px}.arcade .stats{font-size:13px;gap:7px}.arcade .stats span+span{padding-left:7px}.arcade h1{font-size:36px}}
 .arcade .primary:disabled{background:transparent;box-shadow:none;border:1px dashed #52877c;color:var(--m);font-weight:500;pointer-events:none}
+#ranks{color:#ffd37f}
+#dismiss{padding:0;width:44px}
+#competition,#period{width:100%;margin:14px 0}
+#competition{background:#08172a;color:var(--t);font:inherit;padding:12px;border:1px solid #395069;border-radius:9px}
+#period{display:flex;gap:6px}
+#period button{flex:1}
+#period .active{color:#0b2236;background:var(--m)}
+#leaders{list-style:none;padding:0;max-height:36dvh;overflow:auto}
+#leaders li{display:grid;grid-template-columns:55px 1fr auto;align-items:center;padding:12px 8px;gap:5px;border-bottom:1px solid #304862}
+#leaders li.mine{background:#173e44}
+#leaders b{color:#adc5d9;font-family:Menlo,monospace}
+#leaders li.podium b{color:#ffd37f}
+#personal{line-height:1.8;color:var(--m);font-size:15px}
+#ladder footer{font-size:13px;line-height:1.7;color:#abc0d9}
+#personal button{display:inline-flex;min-height:32px;margin-left:8px}
+@media(max-width:720px){#ranks{padding:0;width:38px}#ranks span{display:none}.stats{gap:7px;font-size:13px}.stats b{font-size:16px}}
+@media(max-width:375px){header strong{font-size:15px;gap:5px;letter-spacing:0}header{gap:4px}#menu{padding:0 6px;gap:4px}}
+.myrank{display:inline-flex;pointer-events:auto;border:none;background:transparent;padding:0 6px;min-height:25px;color:var(--m)}

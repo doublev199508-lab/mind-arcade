@@ -135,6 +135,7 @@ function arcade({ i, s, box, bar, msg, button, show }) {
       } catch {}
     }
     hint('本局' + units[id] + ' ' + count + '　·　最佳 ' + best, true, Infinity)
+    ranking.submit(i, count, s)
     tone(220, 0.45)
   }
   function win(n = 1, p = n) {
@@ -186,7 +187,7 @@ function arcade({ i, s, box, bar, msg, button, show }) {
     c.lineCap = 'round'
     for (let j = 0; j < 600; j += 25)
       for (let y = 0; y < 320; y += 25) oval(j, y, 1, 1, '#34506a')
-    game.draw()
+    if (!ended) game.draw()
     status()
     if (ended) {
       rect(0, 0, 600, 320, '#051123d9')

@@ -1,10 +1,18 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="rank-api" content="https://mind-arcade-ranks.pages.dev/rank">
 <title>脑洞街机 · 25 个小游戏</title>
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <body>
 <canvas id="sky"></canvas>
-<header><strong><canvas id="logo" width="13" height="10"></canvas>脑洞街机</strong><button id="audio" aria-label="关闭声音"></button><button id="menu"></button></header>
+<header><strong><canvas id="logo" width="13" height="10"></canvas>脑洞街机</strong><button id="ranks" aria-label="排行榜"></button><button id="audio" aria-label="关闭声音"></button><button id="menu"></button></header>
 <main></main><nav></nav>
 <dialog><div class="row"><h2>游戏目录</h2><button id="close" aria-label="关闭"></button></div><article></article></dialog>
-<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=25"></script><script src="games.js?v=25"></script></body></html>
+<dialog id="ladder">
+<div class="row"><h2>排行榜</h2><button id="dismiss" aria-label="关闭排行榜"></button></div>
+<select id="competition" aria-label="选择游戏"></select>
+<div id="period"><button>今日</button><button>本周</button><button>总榜</button></div>
+<div id="personal" role="status"></div><ol id="leaders"></ol>
+<footer>北京时间 · 每人取最高成绩 · 同分并列<br>匿名身份保存在当前浏览器，清除网站数据会更换身份。</footer>
+</dialog>
+<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=26"></script><script src="rank.js?v=26"></script><script src="games.js?v=26"></script></body></html>
