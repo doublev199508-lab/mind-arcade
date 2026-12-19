@@ -15,3 +15,7 @@ CREATE TABLE IF NOT EXISTS results (
 );
 CREATE INDEX IF NOT EXISTS board_order ON results(game,period,score DESC,achieved,player);
 CREATE INDEX IF NOT EXISTS player_results ON results(player);
+CREATE TABLE IF NOT EXISTS avatars (
+ player INTEGER PRIMARY KEY REFERENCES players(id) ON DELETE CASCADE,
+ image TEXT NOT NULL
+);

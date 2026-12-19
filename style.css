@@ -142,3 +142,26 @@ dialog>.row{position:sticky;top:-24px;background:#101f36;z-index:1;padding:8px 0
 #nickname button{flex:1;padding:0 6px}
 #saveName{background:var(--m);color:var(--dark,#09192d)}
 #leaders li span{overflow-wrap:anywhere}
+#leaders li{grid-template-columns:38px 36px minmax(0,1fr) auto;gap:9px;padding:10px 4px}
+#leaders strong{font-size:17px;letter-spacing:0}
+.face{display:block;border-radius:50%;overflow:hidden;width:100%;aspect-ratio:1;box-shadow:inset 0 0 0 1px #ffffff24}
+.face canvas,.face img{width:100%;height:100%;display:block}
+.face canvas{image-rendering:pixelated}
+#editAvatar{flex:none;flex-direction:column;background:none;border:0;color:var(--m);padding:0;gap:4px;font-size:12px}
+#portrait{width:48px}
+.playerName{flex:1;min-width:0}
+#alias{display:block;font-size:16px;margin-top:5px}
+#avatarEditor{width:min(410px,94vw);text-align:center}
+#cancelAvatar{width:40px;padding:0}
+#facePreview{width:clamp(110px,22dvh,158px);aspect-ratio:1;margin:18px auto;border-radius:50%;box-shadow:0 0 0 3px #101f36,0 0 0 5px var(--m)}
+#facePreview>canvas{width:100%;border-radius:50%;touch-action:none;cursor:grab}
+#facePreview>canvas:active{cursor:grabbing}
+#presets{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:14px 0}
+#presets button{padding:2px;min-height:0;border-radius:50%;border:2px solid transparent;background:none}
+#presets button[aria-pressed=true],#presets button:hover{border-color:var(--m)}
+#avatarEditor .row button:not(#cancelAvatar){flex:1;padding:0 6px}
+#avatarInfo,#cropControls,#avatarError{font-size:13px;color:#b7cbdf;line-height:1.6;margin:12px 0}
+#avatarError{color:var(--o)}
+#avatarError:empty{display:none}
+#magnify{display:block;margin:6px auto;width:90%}
+#saveFace{background:var(--m);color:#09192d;width:100%}

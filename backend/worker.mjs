@@ -17,6 +17,50 @@ export function periods(now) {
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7))
   return ['d' + day, 'w' + key(), 'all']
 }
+// Existing databases are upgraded on the first authenticated request.
+const ready = new WeakSet()
+async function ensureAvatars(db) {
+  if (ready.has(db)) return
+  await db
+    .prepare(
+      'CREATE TABLE IF NOT EXISTS avatars (player INTEGER PRIMARY KEY REFERENCES players(id) ON DELETE CASCADE, image TEXT NOT NULL)',
+    )
+    .run()
+  ready.add(db)
+}
+function validPortrait(value) {
+  if (typeof value !== 'string') return false
+  if (/^pixel-[0-5]$/.test(value)) return true
+  if (
+    value.length > 12000 ||
+    !/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+={0,2}$/.test(value)
+  )
+    return false
+  let bytes
+  try {
+    bytes = atob(value.slice(23))
+  } catch {
+    return false
+  }
+  if (!bytes.startsWith('\xff\xd8') || !bytes.endsWith('\xff\xd9')) return false
+  const word = (i) => bytes.charCodeAt(i) * 256 + bytes.charCodeAt(i + 1)
+  let frame = false
+  for (let i = 2; i + 4 < bytes.length; ) {
+    if (bytes.charCodeAt(i) !== 255) return false
+    const marker = bytes.charCodeAt(i + 1),
+      size = word(i + 2)
+    if (size < 2 || i + 2 + size > bytes.length) return false
+    if (marker === 0xda) return frame
+    if (marker === 0xc0 || marker === 0xc2) {
+      if (frame || size < 8 || word(i + 5) !== 96 || word(i + 7) !== 96)
+        return false
+      frame = true
+    } else if (![0xe0, 0xe2, 0xdb, 0xc4, 0xdd, 0xee].includes(marker))
+      return false
+    i += 2 + size
+  }
+  return false
+}
 export default {
   async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin')
@@ -33,7 +77,7 @@ export default {
     const send = (value, status = 200) =>
       Response.json(value, { status, headers })
     if (request.method !== 'POST') return send({}, 405)
-    if (Number(request.headers.get('content-length') || 9999) > 600)
+    if (Number(request.headers.get('content-length') || 13000) > 12500)
       return send({}, 413)
     const body = await request.json().catch(() => null)
     if (!body) return send({}, 400)
@@ -60,11 +104,32 @@ export default {
     }
     const { token, game, action, score, scope = 2 } = body
     if (typeof token !== 'string' || token.length !== 72) return send({}, 401)
+    await ensureAvatars(db)
     const user = await db
-      .prepare('SELECT id,alias FROM players WHERE credential=?')
+      .prepare(
+        'SELECT id,alias,a.image AS avatar FROM players LEFT JOIN avatars a ON a.player=players.id WHERE credential=?',
+      )
       .bind(await digest(token))
       .first()
     if (!user) return send({}, 401)
+    if (action === 'avatar') {
+      const { avatar } = body
+      if (avatar === null) {
+        await db
+          .prepare('DELETE FROM avatars WHERE player=?')
+          .bind(user.id)
+          .run()
+      } else {
+        if (!validPortrait(avatar)) return send({}, 400)
+        await db
+          .prepare(
+            'INSERT INTO avatars(player,image) VALUES (?,?) ON CONFLICT(player) DO UPDATE SET image=excluded.image',
+          )
+          .bind(user.id, avatar)
+          .run()
+      }
+      return send({ saved: true })
+    }
     if (action === 'rename') {
       const alias =
         typeof body.alias === 'string' ? body.alias.normalize('NFC').trim() : ''
@@ -109,8 +174,8 @@ export default {
     const [top, mine] = await db.batch([
       db
         .prepare(
-          `SELECT p.alias,r.score,r.player=? AS mine FROM results r JOIN players p ON p.id=r.player
- WHERE game=? AND period=? ORDER BY score DESC, achieved, player LIMIT 50`,
+          `SELECT p.alias,a.image AS avatar,r.score,r.player=? AS mine FROM results r JOIN players p ON p.id=r.player LEFT JOIN avatars a ON a.player=r.player
+ WHERE game=? AND period=? ORDER BY score DESC, achieved, r.player LIMIT 50`,
         )
         .bind(user.id, game, key),
       db
@@ -124,6 +189,7 @@ export default {
     const { total, ahead, behind, best } = mine.results[0]
     return send({
       alias: user.alias,
+      avatar: user.avatar,
       total,
       best,
       rank: best == null ? null : 1 + ahead,

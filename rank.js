@@ -108,6 +108,11 @@ const ranking = (() => {
     }
   }
   function setup() {
+    portraits.setup(async (avatar) => {
+      await rpc({ action: 'avatar', avatar })
+      portraits.profile(avatar, $('#alias').textContent)
+      load()
+    })
     $('#editName').onclick = () => editName(false)
     $('#skipName').onclick = closeEditor
     $('#nickname').onsubmit = saveName
@@ -148,6 +153,7 @@ const ranking = (() => {
     const { alias, rank, total, best, percent, rows } = data
     $('#identity').hidden = false
     $('#alias').textContent = alias
+    portraits.profile(data.avatar, alias)
     if (!prompted && $('#nickname').hidden) editName(true)
     $('#personal').replaceChildren(
       '共 ' + total + ' 人　·　',
@@ -158,7 +164,7 @@ const ranking = (() => {
             ' 名 · ' +
             best +
             ' 分' +
-            (percent != null ? ' · 超越 ' + percent + '% 的对手' : '')
+            (percent != null ? ' · 超越 ' + percent + '%' : '')
         : '还没有上榜',
     )
     const list = $('#leaders')
@@ -173,6 +179,7 @@ const ranking = (() => {
       li.innerHTML = '<b></b><span></span><strong></strong>'
       li.firstChild.textContent = '#' + place
       li.children[1].textContent = row.alias + (row.mine ? '（我）' : '')
+      li.children[1].before(portraits.face(row.avatar, row.alias))
       li.lastChild.textContent = row.score
       list.append(li)
     })

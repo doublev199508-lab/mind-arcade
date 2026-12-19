@@ -75,3 +75,31 @@ for (const scope of [0, 1, 2]) {
 console.log(
   'PASS: authenticated rename preserves ranks and scores across all periods',
 )
+const changeAvatar = (avatar, status) =>
+  post({ token: a, action: 'avatar', avatar }, status)
+for (const bad of [
+  'pixel-8',
+  'https://example.org',
+  'data:image/jpeg;base64,AA==',
+  {},
+  1,
+])
+  await changeAvatar(bad, 400)
+await changeAvatar('pixel-3')
+for (const scope of [0, 1, 2]) {
+  const mine = await post({ token: a, action: 'read', game: 17, scope })
+  assert.equal(mine.avatar, 'pixel-3')
+  assert.equal(mine.rank, first.rank)
+  assert.equal(mine.best, 50)
+  const other = await post({ token: b, action: 'read', game: 17, scope })
+  assert.equal(other.avatar, null)
+  assert(
+    other.rows.some(
+      (row) =>
+        row.avatar === 'pixel-3' && row.alias === '云朵_17' && row.score === 50,
+    ),
+  )
+}
+await changeAvatar(null)
+assert.equal((await post({ token: a, action: 'read', game: 17 })).avatar, null)
+console.log('PASS: avatar ownership, shared display, reset, scores and ranks')

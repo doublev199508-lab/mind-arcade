@@ -2,7 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="rank-api" content="https://mind-arcade-ranks.pages.dev/rank">
 <title>脑洞街机 · 25 个小游戏</title>
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <body>
 <canvas id="sky"></canvas>
 <header><strong><canvas id="logo" width="13" height="10"></canvas>脑洞街机</strong><button id="ranks" aria-label="排行榜"></button><button id="audio" aria-label="关闭声音"></button><button id="menu"></button></header>
@@ -11,7 +11,7 @@
 <dialog id="ladder">
 <div class="row"><h2>排行榜</h2><button id="dismiss" aria-label="关闭排行榜"></button></div>
 <div id="identity" hidden>
-<div id="profile"><span>个人昵称</span><b id="alias"></b><button id="editName">修改</button></div>
+<div id="profile"><button id="editAvatar" aria-label="更换头像"><span id="portrait"></span>换头像</button><div class="playerName"><span>个人昵称</span><b id="alias"></b></div><button id="editName">修改</button></div>
 <form id="nickname" hidden>
 <label for="newName">排行榜昵称</label>
 <input id="newName" autocomplete="off" placeholder="输入你的昵称" aria-describedby="nameHint">
@@ -24,4 +24,15 @@
 <div id="personal" role="status"></div><ol id="leaders"></ol>
 <footer>北京时间 · 每人取最高成绩 · 同分并列<br>匿名身份保存在当前浏览器，清除网站数据会更换身份。</footer>
 </dialog>
-<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=26"></script><script src="rank.js?v=27"></script><script src="games.js?v=26"></script></body></html>
+<dialog id="avatarEditor" aria-labelledby="portraitTitle">
+<div class="row"><h2 id="portraitTitle">更换头像</h2><button id="cancelAvatar" aria-label="取消"></button></div>
+<div id="facePreview"></div>
+<div id="cropControls" hidden>拖动图片调整位置<input type="range" id="magnify" min="1" max="3" step="0.01" value="1" aria-label="缩放头像"></div>
+<div id="presets" aria-label="像素头像"></div>
+<input type="file" hidden accept="image/jpeg,image/png,image/webp" id="faceFile">
+<div class="row"><button id="uploadFace">选择图片</button><button id="resetFace">恢复默认</button></div>
+<div id="avatarInfo">支持 JPG、PNG、WebP，最大 10 MB。<br>保存后头像将随昵称公开显示。</div>
+<div id="avatarError" role="alert"></div>
+<button id="saveFace">保存头像</button>
+</dialog>
+<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=26"></script><script src="avatar.js?v=28"></script><script src="rank.js?v=28"></script><script src="games.js?v=26"></script></body></html>
