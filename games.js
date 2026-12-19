@@ -86,7 +86,7 @@ function init(i){
  show('<small>挑战完成 · 10 题</small><h2>本局 '+score+' 分</h2>')
  let r=row()
  button('再来一局',()=>init(i),'primary',r)
- button('查看排名',()=>ranking.view(i),'',r)
+ r.classList.add('finishActions')
  ranking.submit(i,score,s)
  })
  }

@@ -210,13 +210,36 @@ const ranking = (() => {
     }
   }
   function submit(game, score, state) {
-    const msg = main.children[game].querySelector('.feedback')
+    const panel = main.children[game]
+    const msg = panel.querySelector('.feedback')
+    let actions = panel.querySelector('.finishActions')
+    if (!actions) {
+      const replay = panel.querySelector('.stage .primary')
+      actions = document.createElement('div')
+      actions.className = 'row finishActions'
+      replay.before(actions)
+      actions.append(replay)
+    }
+    let share = actions.querySelector('.shareScore')
+    if (!share) {
+      share = document.createElement('button')
+      share.className = 'shareScore'
+      share.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 11L15 6M8 13L15 18"/></svg>分享成绩'
+      actions.append(share)
+    }
+    share.disabled = true
     msg.textContent = '本局 ' + score + ' · 正在提交…'
     const task = rpc({ action: 'submit', game, score })
     pending.set(game, task)
     task
       .then((data) => {
         if (states[game] !== state) return
+        share.disabled = false
+        share.onclick = () =>
+          challenge.open(game, score, data, () =>
+            rpc({ action: 'read', game, scope: 2 }),
+          )
         msg.replaceChildren()
         const link = document.createElement('button')
         link.className = 'myrank'
@@ -239,7 +262,7 @@ const ranking = (() => {
     view,
     submit,
     get open() {
-      return dialog.open
+      return dialog.open || challenge.active
     },
   }
 })()

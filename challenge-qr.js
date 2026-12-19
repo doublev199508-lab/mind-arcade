@@ -1,0 +1,83 @@
+// QR matrices for https://doublev199508-lab.github.io/mind-arcade/#game-N, generated with node-qrcode (Q), packed LSB first.
+const challengeQR = {
+  "1": [
+    37,
+    "fzZFyz+IdUYLdu2mO90u0U+t21X483SDHrWl4F9VVfUH4HIcAFJpK7wlE/UhHI/B2pxSAxFH1sH+3R0vI5t9XXmShWWwkym6furd+FRfXlU9xS0gcbxQHtisuk/LJlDPoGSQF1e2EB4LF3eNf5QUQBxBmrkWfPxZUDuBkXhagkTkMTZDCX8BpjI91h8sedUJkqj5KF0xnP+/ixmtiHaJqQK9oPzMH/RHZ2GNAQ=="
+  ],
+  "2": [
+    37,
+    "fxsM2T/orvIKdsVdDd2uR2+k2xVo13WDaNi+4F9VVfUHyDmOANYsY04fdx6XcSitByo/SoNjn6O3TzlmeSkUhg/VMglrBR3D7M5Pzg3N+gTmckCXPSfmc1Eyngbp70Lr6TxmeoxA26BmzOmpNAYw0DgICN1yr0o051dcJxUX0GCtE3/ZLT8BElsm4l8aFFYPkvHrCF0F1f27S8Ib5XXlcrTQoGZoVvaH9U3EAQ=="
+  ],
+  "3": [
+    37,
+    "fw8A2T/orPEKduVdDd2uQ2uk2xVo13WD6Ni+4F9VVfUHyDuOANYMY06fdy6XcRitASo/TENjn6O3RzlmWS0Uhg9dMghrBQzT7M5vyh3N+pTkckCXHWfmcxE2kgbpb0Lr6T5meowA27hmzPmpNQYw2FgJCN1yt0o091dcJxUTkGCtU3/RLT8BFl8m4t8bFFYPktHrCF0B1/27S0Ab5XWlcrTQoGLoVvYH9U3EAQ=="
+  ],
+  "4": [
+    37,
+    "fwsY2T/orPIKdsUdDd2uQ2+k2xVo13WD6Ni+4F9VVfUHyDuOANZMY06fdzaXcTitASo/SENjn+O3RzlmWS0Uhg/VMwhrhSzD7M5fzw3N+qDkcUCXeWfmc1E6ngbpb0Lr6TwmeowA27BmzOmpNAYw0ngICJ1yp8o091dYJxUR0GCtU3/ZLT8BFl8m4t8bFFYPkuHrCF0F0/27y0Mb5XWlcrTQoGpoVvYH9UXEAQ=="
+  ],
+  "5": [
+    37,
+    "fzpdyz+IdUcLdo3GO90u1U+t21X683SD3rWl4F9VVfUH4HAcAFJJKrylEt0hHL/B3JxSBxFH1sH+3R0vI595XXmWhWSwExmafurt71RfXlU9xy0gNfxQHlistk/LptDPoGSQF1c2EB4LF2+NfJQUSDxAmjkXZHxZUDuDkXhcAkTkMTZDCX8BpjY91p+sedUJsoj5KF0lmP+/ixqtiHaJqQK9oPzMH/THZ2GNAQ=="
+  ],
+  "6": [
+    37,
+    "f7y+0z+odUULdineNd2uvJCr2/VSWXSDxAOI4F9VVfUHGI3jAHrvWmBrgclojvuVj8mHA1jV8ggd5ZPMI5t9XbkyCoaIfdAcEzFHV+71lNdQHZs9081M2UdfSbAEV0wI0UKZhXP/VUNeQiodWt2GcrKjovcWbHxZ3Nm9H5vOr59SnJzho98BfoQwzh8wvtQNameG2F3z6fO5qz7kGnbZ/FfooL3eO/2nX+duAQ=="
+  ],
+  "7": [
+    37,
+    "f6iy0z+od0YLdgneNd2uuJSr2/VSWXSDRAOI4F9VVfUHGI/jAHrPWmDrgflojsuVicmHBZjV8ggd7ZPMA599Xbm6CoeIfcEMEzFnU/71lEdSHZs9841M2QdbRbAE10wI0UCZhXO/VVteQjodW92GetKiovcWdHxZzNm9H5vK759S3Jzpo98BeoAwzp8xvtQNakeG2F336/O5q7zkGnaZ/FfooLleO/0nX+duAQ=="
+  ],
+  "8": [
+    37,
+    "fwsQ2T9Ii7kIdsV0H92uQ2uk20X683SDevy34F9VVfUH6HMcAOoF8OoWdwaXcXA/JWMt3CcqDae3RzlmfWCGogYQIS0ihx3T7M7d7FBffhQu42SWXWfmc9isuk+rdWaiez4meoxA//H06MDgpyJ52jgJCt3gqwOmd3MXtTETUGCtMzZDCX8Bhn8v8t8aFVYPiqj5KF1IQfmz68Eb5XVxVv3CoE4hxPKH9UXEAQ=="
+  ],
+  "9": [
+    37,
+    "fx8c2T9IiboIduV0H92uR2+k20X683SD+vy34F9VVfUH6HEcAOol8OqWdzaXcUA/I2Mt2ucqDae3TzlmXWSGogaYISwihwzD7M796EBffoQs42SWfSfmc5iotk+r9WaiezwmeowA/+n06NDgpiJ50lgICt3gswOmZ3MXtTEXEGCtczZLCX8Bgnsv8l8bFVYPioj5KF1MQ/mz60Mb5XUxVv3CoEqhxPIH9UXEAQ=="
+  ],
+  "10": [
+    37,
+    "fwNc2D9ImIoIdsUUGd2uQy+k22X483SDuvS34F9VVfUHyHEcAOoT5OpWdj6XcXBfZWMtnGMiDae/zzlmfyTGooaUOTQinx3x787U6AJf/iUdymSme2XkcxpodkfrdWaqex5meoxA83H06EjwlSJ56FsICF3giAKmRxEztTFTkGitM75DCX8Bgjsv8l+aDFYPirn6KF18E/mza1Ix5XVRNv/CoEatxPKHfUXEAQ=="
+  ],
+  "16": [
+    37,
+    "f6Di0j+oZncLdmn+M92uuNCr29VSWXSDRAuI4F9VVfUHOIzjAHrZTmBrgdlojtv1y8mHQRzd8ggVbZPMIds9XTk2E56I5fAeEDFuUrj1FNbiNZsN889O2UWbjbhE38wI0WCZhXN/WcteQqINaN2GSrGioncWf/1Z/LufH5uIr5dS3BTpo98BfsAwzp8wptQNSmaF2F3HvfK5K6/OGnbZnFXooLVSO/2n1+9uAQ=="
+  ],
+  "17": [
+    37,
+    "fw9c2D9ImosIdoU0Gd2uQyuk22X683SDuvS34F9VVfUHyHEcAOpz5OrWdxaXcVBfY2MtnuMiDae/zzlmfyDCooYYuDQiHx3h787k/QBf/oUdymSmfWXkcxps/kfrdeaiex4meoxA83n06FDwlSJ56lsJCN3gsAKmVxExtTFV0GitM75DCX8Bgjsv8t+aDVYPuon6KF16Ffiz69Mx5XURNv/CoEatxPIHfUXEAQ=="
+  ],
+  "18": [
+    37,
+    "fwtY2D9ImYkIdoV0Gd2uQy+k22X483SDOvS34F9VVfUHyHMcAOpT5erWdi6XcVBfY2MtnCMiDae/xzlmfyDGooaQOTUinx3x7870+xZf/qGeymSmXWXkc5pkekfr/eaqexxmeoxA82H06EDwliJ54RsJCB3hgAKmVxE3tTFR0GitM75LCX8Bhjsv8t8aDFYPmon6KF1+Ffmza1Eh5XVRNv/CoEKtxPKHfUXEAQ=="
+  ],
+  "19": [
+    37,
+    "f6Tm0j+oZXULdmm+M92uuNSr29VQWXSDxAuI4F9VVfUHOI7jAHr5T2BrgOFojtv1y8mHQ9zd8ggVZZPMIds5XTm+kp+IZfAOEDF+VK71FPJhNZsN089O2cWTCbhEV8wA0WLZhXN/WdNeQrINa92GQfGiorcXT/1Z/LuZH5uMr5dS3BTho98BesAwzp+wp9QNamaF2F3DvfO5qy3eGnaZnFXooLFSO/0n1+9uAQ=="
+  ],
+  "20": [
+    37,
+    "fwtc2D9ImIgIdoU0Gd2uRyuk22X683SDevS34F9VVfUHyHMcAOpz5erWdw6XcWBfY2MtnGMiDee/zzlmfyDCooYYODUinw3B787U+hJf/hEdy2SmWyXkc9pkdkfr9eaqexwmeozA83n06EDwlyJ56lsICJ3hgAKmRxE1tTFXUGitM75LCX8Bgj8v8t8aDFYPqqn6KF1sE/mz61Ix5XVRNv/CoE4txPIHfU3EAQ=="
+  ],
+  "21": [
+    37,
+    "fw9I2D9Im4sIdsVUGd2uQy+k22X483SDevS34F9VVfUHyHEcAOpz5eqWdj6XcUBfYWMtnGMiDee/xzlmXyTCooacOTUinx3B7870/wBf/rUdy2SmfyXkc1ps+kfr9WaqexxmeoxA82H06EjwlSJ54BsJCN3gsAKmRxExtTFV0Gitc75LCX8Bgjsv8l8aDVYPqrn6KF16Efmz69Ex5XUxNv/CoEItxPIHfU3EAQ=="
+  ],
+  "22": [
+    37,
+    "f7zq0j+oZncLdgn+M92uvNCr29VQWXSDxAuI4F9VVfUHOI/jAHqZTmCrgPlojtv1ycmHQZzd8kgVZZPMAds9XTm6k5+IZfE+EDFOVqz1FHLiN5sNs+9O2UWbgbhE18wI0WCZhXN/WcteQqINat2GSbGiovcXR/1ZzLudH5uM75dSnBTpo98BfsQwzh+xptQNSkaF2F3Du/O5Ky7OGnaZnFXooL3SO/0n1+duAQ=="
+  ],
+  "23": [
+    37,
+    "fxNU2D9ImosIduU0Gd2uRyuk22X483SDOvS34F9VVfUHyHIcAOoz5OoWdjaXcVBfYWMtnmMiDee/xzlmXyDCooaUODUinxzB787E+RRf/iEdyGSmPUXkcxps8kfrfeaiex4meoxA83n06FDwlyJ56VsJCF3hiAKmZxEztTFRkGitc75DCX8Bgj8v8l8bDVYPuqn6KF1+E/mz61Ix5XVRNv/CoE4txPKHfU3EAQ=="
+  ],
+  "24": [
+    37,
+    "fx9U2D9ImIoIdqUUGd2uRy+k22X683SDOvS34F9VVfUHyHIcAOpT5OqWdx6XcXBfZ2MtnOMiDee/xzlmXyTGooYYuTUiHxzR78707BZf/oEdyGSmO0XkcxpoekfrfWaqex5meoxA83H06EjwlyJ561sICN3hsAKmdxExtTFX0Gitc75DCX8Bgj8v8t8bDFYPipn6KF14Ffiza9Mx5XURNv/CoE4txPIHfU3EAQ=="
+  ],
+  "25": [
+    37,
+    "fxtA2D9Im4kIduV0Gd2uQyuk22X483SDOvS34F9VVfUHyHAcAOpT5OrWdi6XcVBfZWMtnOMiDee/zzlmfyDGooacuDUiHwzR787U6QRf/iUdyGSmH0Xkc5pg9kfrfeaqex4meozA82n06EDwlSJ54RsJCJ3ggAKmdxE1tTFVUGitM75DCX8Bgjsv8l8bDVYPion6KF1uF/iza1Ax5XVxNv/CoEItxPIHfU3EAQ=="
+  ]
+}

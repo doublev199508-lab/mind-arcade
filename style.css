@@ -165,3 +165,18 @@ dialog>.row{position:sticky;top:-24px;background:#101f36;z-index:1;padding:8px 0
 #avatarError:empty{display:none}
 #magnify{display:block;margin:6px auto;width:90%}
 #saveFace{background:var(--m);color:#09192d;width:100%}
+.finishActions{width:100%;gap:10px}
+.finishActions .primary,.arcade .finishActions .primary,.shareScore{min-height:46px;padding:0 13px;font-size:16px;width:min(43%,165px);touch-action:manipulation}
+.shareScore{color:#ffdb87;border-color:#98794b;background:#2a2930;box-shadow:0 4px #151822;gap:6px}
+.shareScore:disabled{opacity:.5}
+#shareDialog{width:min(440px,94vw);text-align:center}
+#shareClose{width:42px;padding:0}
+#shareDialog [hidden]{display:none}
+#poster{display:block;width:min(100%,45dvh);margin:12px auto;border-radius:14px;border:1px solid #3f5c78;user-select:auto;-webkit-touch-callout:default}
+#shareHint{color:#bbd0e4;font-size:14px;line-height:1.6;margin:10px auto}
+#shareActions button{flex:1;padding:0 6px}
+#downloadPoster{background:var(--m);color:#09192d}
+@media(max-width:380px){.finishActions .primary,.arcade .finishActions .primary,.shareScore{padding:0 4px;font-size:15px;width:46%}}
+#shareDialog{max-height:96dvh;padding:14px 18px}
+#shareDialog>.row{position:static;padding:0}
+#poster{width:min(100%,max(165px,calc(72dvh - 142px)))}

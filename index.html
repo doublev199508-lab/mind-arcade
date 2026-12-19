@@ -2,7 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="rank-api" content="https://mind-arcade-ranks.pages.dev/rank">
 <title>脑洞街机 · 25 个小游戏</title>
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <body>
 <canvas id="sky"></canvas>
 <header><strong><canvas id="logo" width="13" height="10"></canvas>脑洞街机</strong><button id="ranks" aria-label="排行榜"></button><button id="audio" aria-label="关闭声音"></button><button id="menu"></button></header>
@@ -35,4 +35,10 @@
 <div id="avatarError" role="alert"></div>
 <button id="saveFace">保存头像</button>
 </dialog>
-<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=26"></script><script src="avatar.js?v=28"></script><script src="rank.js?v=28"></script><script src="games.js?v=26"></script></body></html>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+<div class="row"><h2 id="shareTitle">分享成绩</h2><button id="shareClose" aria-label="关闭分享"></button></div>
+<img id="poster" alt="游戏挑战成绩单" hidden>
+<div id="shareHint" role="status"></div>
+<div class="row" id="shareActions" hidden><button id="downloadPoster">保存图片</button><button id="nativeShare" hidden>分享图片</button></div>
+</dialog>
+<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=26"></script><script src="avatar.js?v=28"></script><script src="challenge-qr.js"></script><script src="share.js"></script><script src="rank.js?v=29"></script><script src="games.js?v=29"></script></body></html>
