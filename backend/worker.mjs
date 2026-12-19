@@ -33,6 +33,23 @@ async function ensureTables(db) {
     game INTEGER NOT NULL, score INTEGER NOT NULL, UNIQUE(player,game,score))`,
     )
     .run()
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS duels (
+ id INTEGER PRIMARY KEY,
+ host INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+ guest INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+ target TEXT NOT NULL REFERENCES challenges(code) ON DELETE CASCADE,
+ reply TEXT NOT NULL REFERENCES challenges(code) ON DELETE CASCADE,
+ attempt TEXT NOT NULL,
+ finished INTEGER NOT NULL,
+ UNIQUE(guest,attempt),
+ CHECK(host<>guest)
+)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS duels_host ON duels(host,id DESC)`),
+    db.prepare(
+      `CREATE INDEX IF NOT EXISTS duels_guest ON duels(guest,id DESC)`,
+    ),
+  ])
   ready.add(db)
 }
 function validPortrait(value) {
@@ -119,6 +136,34 @@ export default {
       .bind(await digest(token))
       .first()
     if (!user) return send({}, 401)
+    if (action === 'history') {
+      const { direction, before = Number.MAX_SAFE_INTEGER } = body
+      if (
+        !['incoming', 'outgoing'].includes(direction) ||
+        !Number.isSafeInteger(before) ||
+        before <= 0
+      )
+        return send({}, 400)
+      const incoming = direction === 'incoming'
+      const mine = incoming ? 'target' : 'reply',
+        theirs = incoming ? 'reply' : 'target'
+      const rows = await db
+        .prepare(
+          `SELECT d.id,d.finished,m.game,m.score AS mine,
+        r.score AS score,r.code AS code,p.alias,a.image AS avatar
+        FROM duels d JOIN challenges m ON m.code=d.${mine}
+        JOIN challenges r ON r.code=d.${theirs}
+        JOIN players p ON p.id=r.player LEFT JOIN avatars a ON a.player=p.id
+        WHERE d.${incoming ? 'host' : 'guest'}=? AND d.id<? ORDER BY d.id DESC LIMIT 11`,
+        )
+        .bind(user.id, before)
+        .all()
+      return send({
+        me: { alias: user.alias, avatar: user.avatar },
+        matches: rows.results.slice(0, 10),
+        next: rows.results.length > 10 ? rows.results[9].id : null,
+      })
+    }
     if (action === 'duel') {
       if (
         typeof body.code !== 'string' ||
@@ -176,6 +221,42 @@ export default {
     if (action === 'submit') {
       if (!Number.isInteger(score) || score < 0 || score > caps[game])
         return send({}, 400)
+      const records = []
+      if (body.pk !== undefined) {
+        const { pk, attempt } = body
+        if (
+          typeof pk !== 'string' ||
+          !/^[A-Za-z0-9_-]{22}$/.test(pk) ||
+          typeof attempt !== 'string' ||
+          !/^[a-f0-9-]{36}$/.test(attempt)
+        )
+          return send({}, 400)
+        const host = await db
+          .prepare('SELECT player FROM challenges WHERE code=? AND game=?')
+          .bind(pk, game)
+          .first()
+        if (!host) return send({}, 404)
+        // Only completed rounds against another player belong in PK history.
+        if (host.player !== user.id)
+          records.push(
+            db
+              .prepare(
+                `INSERT INTO duels(host,guest,target,reply,attempt,finished)
+          SELECT ?,?,?,code,?,? FROM challenges WHERE player=? AND game=? AND score=?
+          ON CONFLICT(guest,attempt) DO NOTHING`,
+              )
+              .bind(
+                host.player,
+                user.id,
+                pk,
+                attempt,
+                now,
+                user.id,
+                game,
+                score,
+              ),
+          )
+      }
       const ok = await db
         .prepare(
           'UPDATE players SET last_submit=? WHERE id=? AND last_submit<=?',
@@ -205,6 +286,7 @@ export default {
             'INSERT INTO challenges(code,player,game,score) VALUES(?,?,?,?) ON CONFLICT(player,game,score) DO NOTHING',
           )
           .bind(candidate, user.id, game, score),
+        ...records,
         db
           .prepare(
             'SELECT code FROM challenges WHERE player=? AND game=? AND score=?',

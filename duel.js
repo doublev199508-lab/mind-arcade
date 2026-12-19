@@ -120,6 +120,7 @@ const duel = (() => {
   }
   function finish(game, score, state, share) {
     if (!rival || game !== rival.game) return
+    state.duelRound ??= { pk: code, attempt: crypto.randomUUID() }
     match = { score, state, share }
     banner.textContent = '查看 PK 结果　›'
     banner.onclick = result
@@ -138,22 +139,36 @@ const duel = (() => {
       $('#pkSend').textContent = '暂不可分享'
     }
   }
+  function mount(data) {
+    rival = data.rival
+    me = data.me
+    const panel = main.children[rival.game]
+    panel.classList.add('inDuel')
+    banner = document.createElement('button')
+    banner.className = 'pkBanner'
+    panel.querySelector('.category').after(banner)
+    restart(rival.game)
+    panel.scrollIntoView({ behavior: 'instant' })
+    activate(rival.game)
+  }
+  function rematch(opponent, profile) {
+    unlock()
+    leave()
+    code = opponent.code
+    const url = new URL(location.href)
+    url.hash = ''
+    url.searchParams.set('pk', code)
+    history.replaceState(null, '', url)
+    mount({ rival: opponent, me: profile })
+    begin()
+  }
   async function load() {
     const id = ++request
     prepare('好友挑战', '正在读取好友成绩…')
     try {
       const data = await ranking.opponent(code)
       if (request !== id) return
-      rival = data.rival
-      me = data.me
-      const panel = main.children[rival.game]
-      panel.classList.add('inDuel')
-      banner = document.createElement('button')
-      banner.className = 'pkBanner'
-      panel.querySelector('.category').after(banner)
-      restart(rival.game)
-      panel.scrollIntoView({ behavior: 'instant' })
-      activate(rival.game)
+      mount(data)
       invitation()
     } catch (error) {
       if (id !== request) return
@@ -170,16 +185,16 @@ const duel = (() => {
   }
   function setup() {
     code = new URLSearchParams(location.search).get('pk')
-    if (code === null) return
     $('#pkClose').innerHTML = icon.X
     $('#pkClose').onclick = () => (match ? dialog.close() : leave())
     dialog.oncancel = (e) => {
       e.preventDefault()
       $('#pkClose').click()
     }
-    load()
+    if (code !== null) load()
   }
   return {
+    rematch,
     setup,
     finish,
     synced,

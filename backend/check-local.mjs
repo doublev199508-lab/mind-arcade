@@ -122,3 +122,57 @@ await post({ ...link, code: 'a'.repeat(22) }, 404)
 console.log(
   'PASS: challenge retains exact score, ignores URL overrides and rejects unknown codes',
 )
+const historyFor = (token, direction, before) =>
+  post({ token, action: 'history', direction, before })
+assert.deepEqual((await historyFor(a, 'incoming')).matches, [])
+const response = {
+  action: 'submit',
+  token: b,
+  game: 17,
+  score: 12,
+  pk: lower.code,
+  attempt: crypto.randomUUID(),
+}
+await post({ ...response, game: 18 }, 404)
+const reply = await post(response)
+const outsider = await login()
+assert.equal((await historyFor(outsider, 'incoming')).matches.length, 0)
+const incoming = (await historyFor(a, 'incoming')).matches[0]
+assert.equal(incoming.mine, 8)
+assert.equal(incoming.score, 12)
+assert.equal(incoming.code, reply.code)
+assert.equal(incoming.alias, before.alias)
+assert.equal(incoming.game, 17)
+assert(incoming.finished > 0)
+const outgoing = (await historyFor(b, 'outgoing')).matches[0]
+assert.equal(outgoing.mine, 12)
+assert.equal(outgoing.score, 8)
+assert.equal(outgoing.code, lower.code)
+assert.equal(outgoing.finished, incoming.finished)
+await new Promise((resolve) => setTimeout(resolve, 800))
+await post(response)
+assert.equal((await historyFor(a, 'incoming')).matches.length, 1)
+await post({
+  ...response,
+  token: a,
+  score: 15,
+  pk: reply.code,
+  attempt: crypto.randomUUID(),
+})
+assert.equal((await historyFor(b, 'incoming')).matches[0].score, 15)
+assert.equal((await historyFor(a, 'outgoing')).matches[0].score, 12)
+await Promise.all(
+  Array.from({ length: 10 }, async () => {
+    const token = await login()
+    await post({ ...response, token, attempt: crypto.randomUUID() })
+  }),
+)
+const part = await historyFor(a, 'incoming')
+assert.equal(part.matches.length, 10)
+const lastPage = await historyFor(a, 'incoming', part.next)
+assert.equal(lastPage.matches.length, 1)
+assert.equal(lastPage.matches[0].id, incoming.id)
+assert.equal(lastPage.next, null)
+console.log(
+  'PASS: PK history, authorization, retry deduplication, rematch scores and pagination',
+)

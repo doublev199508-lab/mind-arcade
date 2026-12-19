@@ -122,6 +122,9 @@ const ranking = (() => {
     $('#ranks').innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 6m11-6h4q0 7-5 6M12 15v6m-5 0h10"/></svg><span>排行榜</span>'
     $('#ranks').onclick = () => view(current)
+    records.setup((direction, before) =>
+      rpc({ action: 'history', direction, before }),
+    )
     $('#dismiss').innerHTML = icon.X
     $('#dismiss').onclick = () => dialog.close()
     names.forEach((name, i) => {
@@ -231,7 +234,7 @@ const ranking = (() => {
     share.disabled = true
     duel.finish(game, score, state, share)
     msg.textContent = '本局 ' + score + ' · 正在提交…'
-    const task = rpc({ action: 'submit', game, score })
+    const task = rpc({ action: 'submit', game, score, ...state.duelRound })
     pending.set(game, task)
     task
       .then((data) => {
@@ -266,7 +269,7 @@ const ranking = (() => {
     view,
     submit,
     get open() {
-      return dialog.open || challenge.active || duel.active
+      return dialog.open || challenge.active || duel.active || records.active
     },
   }
 })()

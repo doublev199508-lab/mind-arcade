@@ -2,14 +2,14 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="rank-api" content="https://mind-arcade-ranks.pages.dev/rank">
 <title>脑洞街机 · 25 个小游戏</title>
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <body>
 <canvas id="sky"></canvas>
 <header><strong><canvas id="logo" width="13" height="10"></canvas>脑洞街机</strong><button id="ranks" aria-label="排行榜"></button><button id="audio" aria-label="关闭声音"></button><button id="menu"></button></header>
 <main></main><nav></nav>
 <dialog><div class="row"><h2>游戏目录</h2><button id="close" aria-label="关闭"></button></div><article></article></dialog>
 <dialog id="ladder">
-<div class="row"><h2>排行榜</h2><button id="dismiss" aria-label="关闭排行榜"></button></div>
+<div class="row"><h2>排行榜</h2><button id="openRecords">PK 战绩</button><button id="dismiss" aria-label="关闭排行榜"></button></div>
 <div id="identity" hidden>
 <div id="profile"><button id="editAvatar" aria-label="更换头像"><span id="portrait"></span>换头像</button><div class="playerName"><span>个人昵称</span><b id="alias"></b></div><button id="editName">修改</button></div>
 <form id="nickname" hidden>
@@ -23,6 +23,14 @@
 <div id="period"><button>今日</button><button>本周</button><button>总榜</button></div>
 <div id="personal" role="status"></div><ol id="leaders"></ol>
 <footer>北京时间 · 每人取最高成绩 · 同分并列<br>匿名身份保存在当前浏览器，清除网站数据会更换身份。</footer>
+</dialog>
+<dialog id="records" aria-labelledby="recordsTitle">
+<div class="row"><h2 id="recordsTitle">好友 PK 战绩</h2><button id="closeRecords" aria-label="返回排行榜"></button></div>
+<div id="recordTabs"><button>挑战我的</button><button>我挑战的</button></div>
+<div id="recordSummary">左侧是我，右侧是好友 · 北京时间</div>
+<ol id="recordList"></ol>
+<div id="recordNotice" role="status"></div>
+<button id="moreRecords" hidden>加载更多</button>
 </dialog>
 <dialog id="avatarEditor" aria-labelledby="portraitTitle">
 <div class="row"><h2 id="portraitTitle">更换头像</h2><button id="cancelAvatar" aria-label="取消"></button></div>
@@ -48,4 +56,4 @@
 <div id="shareHint" role="status"></div>
 <div class="row" id="shareActions" hidden><button id="downloadPoster">保存图片</button><button id="nativeShare" hidden>分享图片</button></div>
 </dialog>
-<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=26"></script><script src="avatar.js?v=28"></script><script src="challenge-qr.js?v=30"></script><script src="share.js?v=30"></script><script src="rank.js?v=30"></script><script src="duel.js?v=30"></script><script src="games.js?v=30"></script></body></html>
+<script src="icons.js"></script><script src="sky.js"></script><script src="arcade.js?v=26"></script><script src="avatar.js?v=28"></script><script src="challenge-qr.js?v=30"></script><script src="share.js?v=30"></script><script src="rank.js?v=31"></script><script src="records.js?v=31"></script><script src="duel.js?v=31"></script><script src="games.js?v=30"></script></body></html>

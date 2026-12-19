@@ -201,3 +201,25 @@ dialog>.row{position:sticky;top:-24px;background:#101f36;z-index:1;padding:8px 0
 #pkActions .pkPrimary{background:var(--m);color:#08172b}
 #pkActions .pkLeave{flex-basis:100%;background:none;border:none;color:#abc5df;min-height:32px;font-size:14px}
 #pkSend:disabled{opacity:.6}
+#openRecords{margin-left:auto;color:#ffdb87;border-color:#856c42;background:#2a2930;padding:0 12px}
+#closeRecords{width:44px;padding:0}
+#records{width:min(470px,95vw);max-height:90dvh}
+#recordTabs{display:flex;gap:8px;margin:14px 0}
+#recordTabs button{flex:1;padding:0 4px}
+#recordTabs [aria-pressed=true]{background:var(--m);color:#09192d}
+#recordSummary,#recordNotice,#recordList time{font-size:13px;color:#abc5df;line-height:1.65;text-align:center}
+#recordList{list-style:none;padding:0;margin:12px 0}
+#recordList li{background:#0a192d;border:1px solid #334c69;border-radius:14px;padding:14px;margin-bottom:12px}
+#recordList .row{gap:4px}
+.recordPair{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:4px;margin:14px 0}
+.recordPlayer{display:grid;justify-items:center;gap:6px;text-align:center;overflow-wrap:anywhere;font-size:14px}
+.recordPlayer .face{width:52px}
+.recordPlayer>span:not(.face){max-width:100%;min-height:38px;line-height:19px;display:grid;align-items:center}
+.recordPlayer b{font-size:19px;font-variant-numeric:tabular-nums}
+.verdict{font-size:22px;text-align:center;font-weight:900;line-height:42px;border-radius:50%;border:1px solid currentColor;color:#ffdb87;background:#312c23}
+.verdict.won{color:var(--m);background:#133938}
+.verdict.lost{color:var(--o);background:#362630}
+#recordList button,#moreRecords{width:100%;color:var(--m);min-height:40px}
+#moreRecords[hidden]{display:none}
+#recordNotice:not(:empty){padding:16px}
+@media(max-width:380px){#ladder>.row{gap:6px}#openRecords{font-size:14px;padding:0 8px}#recordList time{font-size:11px}#recordList li{padding:11px}}

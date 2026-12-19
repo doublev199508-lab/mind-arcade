@@ -26,3 +26,16 @@ CREATE TABLE IF NOT EXISTS challenges (
  score INTEGER NOT NULL,
  UNIQUE(player,game,score)
 );
+CREATE TABLE IF NOT EXISTS duels (
+ id INTEGER PRIMARY KEY,
+ host INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+ guest INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+ target TEXT NOT NULL REFERENCES challenges(code) ON DELETE CASCADE,
+ reply TEXT NOT NULL REFERENCES challenges(code) ON DELETE CASCADE,
+ attempt TEXT NOT NULL,
+ finished INTEGER NOT NULL,
+ UNIQUE(guest,attempt),
+ CHECK(host<>guest)
+);
+CREATE INDEX IF NOT EXISTS duels_host ON duels(host,id DESC);
+CREATE INDEX IF NOT EXISTS duels_guest ON duels(guest,id DESC);
